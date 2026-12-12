@@ -130,7 +130,7 @@
   var REPOS_TTL = 6 * 3600 * 1000;
   // Exact display order. Only these repos are shown; matching ignores case and "-" vs "_".
   var ORDER = [
-    'Ali-kamil', 'lo_oxll', 'Cv', 'Noor_aliman', 'Expenses', 'QR_code', 'Cashier', 'ScanMenu',
+    'Ali-kamil', 'lo_oxll', 'Cv', 'mlath_alkasheen', 'Expenses', 'QR_code', 'Cashier', 'ScanMenu',
     'loyalty', 'Iraq-currency-symbol', 'IQD', 'Keyboard', 'exam-system', 'Network', 'Statistics',
     'police_martyrs_press', 'Pharmacy', 'Master', 'Biocontrol', 'alkafeel', 'gissa-web'
   ];
