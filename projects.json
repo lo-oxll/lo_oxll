@@ -115,5 +115,14 @@
     "dEn": "Digital CV — certificates, experience, skills and projects in navigable sections.",
     "live": "https://lo-oxll.github.io/lo_oxll",
     "repo": "https://github.com/lo-oxll/lo_oxll"
-  }
+  },
+{
+  "name": "mlath_alkasheen",
+  "ar": "مَلاذ الخاشعين",
+  "en": "Malath Al-Khashi'een",
+  "dAr": "موقع للقرآن الكريم والزيارات والأدعية، مرتبة حسب أيام الأسبوع والمراقد.",
+  "dEn": "A website for Quran, ziyarat and duas, organized by weekday and shrines.",
+  "live": "https://lo-oxll.github.io/mlath_alkasheen/",
+  "repo": "https://github.com/lo-oxll/mlath_alkasheen"
+}
 ]
