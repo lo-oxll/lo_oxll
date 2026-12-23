@@ -1,5 +1,41 @@
 [
   {
+    "name": "mlath_alkasheen",
+    "ar": "مَلاذ الخاشعين",
+    "en": "Malath Al-Khashi'een",
+    "dAr": "موقع للقرآن الكريم والزيارات والأدعية، مرتبة حسب أيام الأسبوع والمراقد.",
+    "dEn": "A website for Quran, ziyarat and duas, organized by weekday and shrines.",
+    "live": "https://lo-oxll.github.io/mlath_alkasheen/",
+    "repo": "https://github.com/lo-oxll/mlath_alkasheen"
+  },
+  {
+    "name": "EduFlow",
+    "ar": "EduFlow — نظام إدارة المدارس",
+    "en": "EduFlow — School Management System",
+    "dAr": "نظام متكامل لإدارة المدارس مع تسجيل الحضور ببطاقات NFC.",
+    "dEn": "An integrated school management system with attendance via NFC cards.",
+    "live": "https://eduflow-aeko.onrender.com/start",
+    "note": "ملاحظة: قد يتأخر فتح الموقع حتى 60 ثانية في المرة الأولى."
+  },
+  {
+    "name": "exam-system",
+    "ar": "منصة الاختبارات الإلكترونية",
+    "en": "Online Exam Platform",
+    "dAr": "منصة اختبارات إلكترونية مع لوحة للمشرف لتعديل الأسئلة.",
+    "dEn": "An online exam platform with an admin panel for editing questions.",
+    "live": "https://lo-oxll.github.io/exam-system/",
+    "repo": "https://github.com/lo-oxll/exam-system"
+  },
+  {
+    "name": "police_martyrs_press",
+    "ar": "نظام مخازن مطبعة شهداء الشرطة",
+    "en": "Police Martyrs Press Warehouse System",
+    "dAr": "نظام إدارة المخازن لمطبعة شهداء الشرطة.",
+    "dEn": "Warehouse management system for the Police Martyrs Press.",
+    "live": "https://lo-oxll.github.io/police_martyrs_press/",
+    "repo": "https://github.com/lo-oxll/police_martyrs_press"
+  },
+  {
     "name": "Master",
     "ar": "Master — دراسة الماجستير",
     "en": "Master — Master's Studies",
@@ -27,13 +63,13 @@
     "repo": "https://github.com/lo-oxll/Statistics"
   },
   {
-    "name": "police_martyrs_press",
-    "ar": "نظام مخازن مطبعة شهداء الشرطة",
-    "en": "Police Martyrs Press Warehouse System",
-    "dAr": "نظام إدارة المخازن لمطبعة شهداء الشرطة.",
-    "dEn": "Warehouse management system for the Police Martyrs Press.",
-    "live": "https://lo-oxll.github.io/police_martyrs_press/",
-    "repo": "https://github.com/lo-oxll/police_martyrs_press"
+    "name": "Pharmacy",
+    "ar": "النظام الصيدلي",
+    "en": "Pharmacy System",
+    "dAr": "نظام صيدلي يتضمن قاعدة بيانات للأدوية.",
+    "dEn": "A pharmacy system that includes a medicine database.",
+    "live": "https://lo-oxll.github.io/Pharmacy/",
+    "repo": "https://github.com/lo-oxll/Pharmacy"
   },
   {
     "name": "Expenses",
@@ -43,6 +79,15 @@
     "dEn": "Enter salary, expenses, debts and savings goal, and see your projected 12-month balance in Iraqi dinars.",
     "live": "https://lo-oxll.github.io/Expenses/",
     "repo": "https://github.com/lo-oxll/Expenses"
+  },
+  {
+    "name": "Calories",
+    "ar": "حاسبة البروتين والكارب والدهون",
+    "en": "Protein, Carb & Fat Calculator",
+    "dAr": "أدخل عمرك وطولك ووزنك ونشاطك وهدفك، واحسب احتياجك اليومي من السعرات والبروتين والكارب والدهون مع توزيع الوجبات.",
+    "dEn": "Enter your age, height, weight, activity and goal to calculate your daily calories, protein, carbs and fat with a meal breakdown.",
+    "live": "https://lo-oxll.github.io/Calories/",
+    "repo": "https://github.com/lo-oxll/Calories"
   },
   {
     "name": "QR_code",
@@ -72,6 +117,15 @@
     "repo": "https://github.com/lo-oxll/ScanMenu"
   },
   {
+    "name": "loyalty",
+    "ar": "القائمة وحساباتنا",
+    "en": "Menu & Our Accounts",
+    "dAr": "قائمة إلكترونية للمطعم مع الطلب ونظام ولاء وروابط التواصل.",
+    "dEn": "A digital restaurant menu with ordering, a loyalty system and contact links.",
+    "live": "https://lo-oxll.github.io/loyalty/",
+    "repo": "https://github.com/lo-oxll/loyalty"
+  },
+  {
     "name": "Iraq-currency-symbol",
     "ar": "رمز العملة العراقية",
     "en": "Iraqi Currency Symbol",
@@ -99,13 +153,13 @@
     "repo": "https://github.com/lo-oxll/Keyboard"
   },
   {
-    "name": "Biocontrol",
-    "ar": "رَصَد — رصد الأنواع الغازية",
-    "en": "Rasad — Invasive Species Monitoring",
-    "dAr": "منصة مجتمعية للإبلاغ عن الأنواع الغازية في العراق.",
-    "dEn": "A community platform for reporting invasive species in Iraq.",
-    "live": "https://lo-oxll.github.io/Biocontrol/",
-    "repo": "https://github.com/lo-oxll/Biocontrol"
+    "name": "Ali-kamil",
+    "ar": "صفحة التواصل",
+    "en": "Contact Page",
+    "dAr": "صفحة تجمع روابط التواصل والحسابات المهنية والمشاريع.",
+    "dEn": "A page gathering contact links, professional accounts and projects.",
+    "live": "https://lo-oxll.github.io/Ali-kamil/",
+    "repo": "https://github.com/lo-oxll/Ali-kamil"
   },
   {
     "name": "lo_oxll",
@@ -116,13 +170,58 @@
     "live": "https://lo-oxll.github.io/lo_oxll",
     "repo": "https://github.com/lo-oxll/lo_oxll"
   },
-{
-  "name": "mlath_alkasheen",
-  "ar": "مَلاذ الخاشعين",
-  "en": "Malath Al-Khashi'een",
-  "dAr": "موقع للقرآن الكريم والزيارات والأدعية، مرتبة حسب أيام الأسبوع والمراقد.",
-  "dEn": "A website for Quran, ziyarat and duas, organized by weekday and shrines.",
-  "live": "https://lo-oxll.github.io/mlath_alkasheen/",
-  "repo": "https://github.com/lo-oxll/mlath_alkasheen"
-}
+  {
+    "name": "alkafeel",
+    "ar": "العتبة العباسية المقدسة",
+    "en": "Al-Abbas Holy Shrine",
+    "dAr": "صفحة الروابط الرسمية للعتبة العباسية المقدسة: المواقع ومنصات التواصل والتطبيقات.",
+    "dEn": "Official links page of Al-Abbas Holy Shrine: websites, social platforms and apps.",
+    "live": "https://lo-oxll.github.io/alkafeel/",
+    "repo": "https://github.com/lo-oxll/alkafeel"
+  },
+  {
+    "name": "Biocontrol",
+    "ar": "رَصَد — رصد الأنواع الغازية",
+    "en": "Rasad — Invasive Species Monitoring",
+    "dAr": "منصة مجتمعية للإبلاغ عن الأنواع الغازية في العراق.",
+    "dEn": "A community platform for reporting invasive species in Iraq.",
+    "live": "https://lo-oxll.github.io/Biocontrol/",
+    "repo": "https://github.com/lo-oxll/Biocontrol"
+  },
+  {
+    "name": "Sell",
+    "ar": "العين الملكية",
+    "en": "The Royal Eye",
+    "dAr": "وجّه الكاميرا نحو القطع لتتعرف عليها بالذكاء الاصطناعي وتقدّر أسعارها بالدينار العراقي، مع تصدير القائمة إلى Excel. يحتاج مفتاح Anthropic خاصاً بالمستخدم.",
+    "dEn": "Point the camera at items to identify them with AI and estimate their prices in Iraqi dinars, with Excel export. Requires the user's own Anthropic key.",
+    "live": "https://lo-oxll.github.io/Sell/",
+    "repo": "https://github.com/lo-oxll/Sell"
+  },
+  {
+    "name": "hudayousef",
+    "ar": "هدى يوسف — بوتيك وكوزمتك وعطور",
+    "en": "Huda Yousef — Boutique, Cosmetics & Perfumes",
+    "dAr": "صفحة المتجر: مواقع الفروع وحسابات التسوق وأرقام الحجز والدعم.",
+    "dEn": "Store page: branch locations, shopping accounts, booking and support numbers.",
+    "live": "https://lo-oxll.github.io/hudayousef/",
+    "repo": "https://github.com/lo-oxll/hudayousef"
+  },
+  {
+    "name": "Koodi",
+    "ar": "كودي فاشن شوب",
+    "en": "Koodi Fashion Shop",
+    "dAr": "صفحة متجر كودي: الفروع وأوقات العمل وحسابات التسوق وأرقام التواصل.",
+    "dEn": "Koodi store page: branches, opening hours, shopping accounts and contact numbers.",
+    "live": "https://lo-oxll.github.io/Koodi/",
+    "repo": "https://github.com/lo-oxll/Koodi"
+  },
+  {
+    "name": "gissa-web",
+    "ar": "قصّة | Gissa",
+    "en": "Gissa",
+    "dAr": "صفحة روابط متجر «قصّة» الإلكتروني وحساباته.",
+    "dEn": "Links page for the Gissa online store and its accounts.",
+    "live": "https://lo-oxll.github.io/gissa-web/",
+    "repo": "https://github.com/lo-oxll/gissa-web"
+  }
 ]
