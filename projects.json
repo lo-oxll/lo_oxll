@@ -15,7 +15,8 @@
     "dAr": "نظام متكامل لإدارة المدارس مع تسجيل الحضور ببطاقات NFC.",
     "dEn": "An integrated school management system with attendance via NFC cards.",
     "live": "https://eduflow-aeko.onrender.com/start",
-    "note": "ملاحظة: قد يتأخر فتح الموقع حتى 60 ثانية في المرة الأولى."
+    "note": "ملاحظة: قد يتأخر فتح الموقع حتى 60 ثانية في المرة الأولى.",
+    "noteEn": "Note: the site may take up to 60 seconds to open the first time."
   },
   {
     "name": "exam-system",
