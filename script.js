@@ -203,15 +203,84 @@
     box.appendChild(bar); box.appendChild(list);
   }
 
+  var CATS = ['sys', 'store', 'tool', 'faith', 'iqd'];
+  var RULES = [
+    ['faith', /قران|دعاء|ادعيه|زياره|زيارات|خاشع|عتبه|اهل البيت|quran|dua|mlath/],
+    ['iqd', /دينار|رمز العمله|kufi|iqd|dinar|currency/],
+    ['store', /متجر|بوتيك|منيو|مطعم|ازياء|عطور|تسوق|shop|store|menu|boutique/],
+    ['sys', /نظام|اداره|منصه|كاشير|مخازن|حجز|system|manage|platform|cashier|pos\b|inventory/],
+    ['tool', /حاسبه|مختبر|محول|اداه|calc|tool|lab|convert/]
+  ];
+  function classify(repo, text) {
+    var topic = (repo.topics || []).filter(function (t) { return CATS.indexOf(t) > -1; })[0];
+    if (topic) return topic;
+    var t = String(text).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه');
+    var hit = RULES.filter(function (r) { return r[1].test(t); })[0];
+    return hit ? hit[0] : 'tool';
+  }
+
+  var cats = $('#cats'), currentCat = 'all';
+  function applyFilter() {
+    $$('button', cats).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cat === currentCat)); });
+    $$('.proj', grid).forEach(function (c) { c.hidden = currentCat !== 'all' && c.dataset.cat !== currentCat; });
+  }
+  cats.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]');
+    if (!b) return;
+    currentCat = b.dataset.cat;
+    applyFilter();
+  });
+
+  /* مشروع جديد: العنوان والشرح من صفحته نفسها (على نفس النطاق)، ثم يعاد تصنيفه */
+  function describe(p, card, title, desc) {
+    var url;
+    try { url = new URL(p.live); } catch (e) { return; }
+    if (url.origin !== location.origin) return;
+
+    function apply(m) {
+      if (m.title) title.textContent = m.title;
+      if (!p.hasDesc && m.desc) desc.textContent = m.desc;
+      card.dataset.cat = classify(p, [p.ar, p.hasDesc ? p.dAr : '', m.title, m.desc].join(' '));
+      applyFilter();
+    }
+    var key = 'meta:' + p.ar, cached = null;
+    try { cached = JSON.parse(store.get(key)); } catch (e) {}
+    if (cached) apply(cached.m);
+    if (cached && cached.s === p.pushed) return;
+
+    fetch(url.href).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      function text(sel, attr) {
+        var n = doc.querySelector(sel);
+        var v = n ? (attr ? n.getAttribute(attr) : n.textContent) : '';
+        v = String(v || '').replace(/\s+/g, ' ').trim();
+        return v.length > 180 ? v.slice(0, 177) + '…' : v;
+      }
+      var m = {
+        title: text('title') || text('h1'),
+        desc: text('meta[name="description"]', 'content') || text('meta[property="og:description"]', 'content') || text('main p')
+      };
+      store.set(key, JSON.stringify({ s: p.pushed, m: m }));
+      apply(m);
+    }).catch(function () {});
+  }
+
   function renderProjects() {
     if (projectsFailed) return;
     grid.textContent = '';
     PROJECTS.forEach(function (p) {
       var card = el('article', 'card proj reveal');
-      card.appendChild(el('h3', '', p[lang]));
+      card.dataset.cat = p.cat || classify(p, [p.ar, p.dAr].join(' '));
+      var title = el('h3', '', p[lang]);
+      card.appendChild(title);
       var langs = el('div', 'langs');
       card.appendChild(langs);
-      card.appendChild(el('p', 'muted', lang === 'en' ? p.dEn : p.dAr));
+      var desc = el('p', 'muted', lang === 'en' ? p.dEn : p.dAr);
+      card.appendChild(desc);
       var actions = el('div', 'proj__actions');
       if (p.live) {
         var live = linkBtn(p.live, 'fa-solid fa-arrow-up-right-from-square', UI[lang].live);
@@ -227,14 +296,16 @@
       card.appendChild(actions);
       grid.appendChild(card);
       observe(card);
+      if (p.auto) describe(p, card, title, desc);
       if (p.repo) getLangs(p.repo.split('/').pop()).then(function (d) { renderLangs(langs, d); });
       else renderLangs(langs, null);
     });
+    applyFilter();
   }
 
   // All public repos of the owner (cached 6h, stale cache on failure). Filtering and ordering happen in loadProjects.
   function loadAutoRepos() {
-    var key = 'repos2:' + OWNER, cached = null;
+    var key = 'repos4:' + OWNER, cached = null;
     try { cached = JSON.parse(store.get(key)); } catch (e) {}
     var stale = cached && Array.isArray(cached.d) ? cached.d : [];
     if (cached && Array.isArray(cached.d) && Date.now() - cached.t < REPOS_TTL) return Promise.resolve(stale);
@@ -256,6 +327,8 @@
               dEn: x.description || 'GitHub project',
               repo: x.html_url, live: live,
               created: x.created_at || '',
+              topics: x.topics || [],
+              auto: true, hasDesc: !!x.description, pushed: x.pushed_at,
               skip: !!(x.fork || x.archived || /\.github\.io$/i.test(x.name))
             };
           });
