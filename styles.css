@@ -140,6 +140,7 @@ h1 { font-family: inherit; font-size: clamp(36px, 7vw, 60px); line-height: 1.2; 
 .print-only { display: none; }
 .menu { gap: 4px; padding: 6px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 10px 28px -18px rgba(10,20,50,.45); }
 .menu a { border-radius: 16px; padding: 8px 14px; }
+@media (max-width: 560px) { .menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .menu a { padding: 6px 4px; text-align: center; } }
 .menu a.is-active, .cats button[aria-pressed='true'], .btn--primary, .edu__year, .brand__mark { background: var(--navy); color: #fff; border: 1px solid #c5cbd666; }
 .tool { width: 44px; height: 44px; border-radius: 50%; }
 .hero { background: none; padding-top: 32px; }
