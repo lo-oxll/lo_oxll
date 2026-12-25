@@ -20,7 +20,7 @@
     root.setAttribute('data-theme', t);
     store.set('theme', t);
     var meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#0a0a0b' : '#f5f5f6');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#05070d' : '#f4f9ff');
   }
   setTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   themeBtn.addEventListener('click', function () {
@@ -41,7 +41,8 @@
   $$('.reveal').forEach(observe);
 
   /* ---------- Tabbed sections ---------- */
-  var PANELS = ['about', 'education', 'experience', 'skills', 'projects', 'contact'];
+  var PANELS = ['about', 'education', 'experience', 'skills', 'projects'];
+  var CONTACT_URL = 'https://lo-oxll.github.io/Ali-kamil/';
   var hero = $('#hero'), menu = $('#menu'), current = null;
 
   function pagerLabel(id) {
@@ -74,6 +75,8 @@
   }
 
   function show(id, scroll) {
+    // The contact section lives on the links page; replace() keeps the back button working.
+    if (id === 'contact') { location.replace(CONTACT_URL); return; }
     if (PANELS.indexOf(id) === -1) id = 'about';
     if (id === current) return;
     current = id;
@@ -132,8 +135,8 @@
   // Repos created after this date and not in projects.json are appended automatically at the end.
   var NEW_AFTER = '2026-12-11T00:00:00Z';
 
-  var LANG_COLORS = { JavaScript: '#f1e05a', HTML: '#e34c26', CSS: '#563d7c', Python: '#3572A5', TypeScript: '#3178c6', Shell: '#89e051', PLpgSQL: '#336790', SCSS: '#c6538c', PHP: '#4F5D95', Java: '#b07219', 'C#': '#178600' };
-  var FALLBACK_COLORS = ['#8a8c91', '#b7b9bd', '#5b5d62', '#d0d1d4'];
+  var LANG_COLORS = { JavaScript: 'var(--l-js)', HTML: 'var(--l-html)', CSS: 'var(--l-css)', Python: 'var(--l-py)' };
+  var FALLBACK_COLORS = ['var(--l-other)'];
   var LANG_TTL = 6 * 3600 * 1000;
   var langPromises = {};
 
