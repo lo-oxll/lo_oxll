@@ -177,21 +177,40 @@ h1 { font-size: 1.85rem; line-height: 1.35; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ===== Print (CV) ===== */
+/* ===== Print (ATS CV): one column, real text, no icons or photo ===== */
 @media print {
-  @page { margin: 14mm; }
-  :root, [data-theme='dark'] { --bg: #fff; --bg-alt: #fff; --surface: #fff; --fg: #000; --fg-soft: #222; --fg-muted: #555; --line: #ccc; --shadow: none; --accent: #000; --accent-fg: #fff; }
-  body { font-size: 11.5pt; line-height: 1.6; background: #fff; }
-  .print-only { display: block; }
+  @page { size: A4; margin: 14mm 15mm; }
+  :root, [data-theme='dark'] { --bg: #fff; --bg-alt: #fff; --surface: #fff; --fg: #000; --fg-soft: #000; --fg-muted: #333; --line: #000; --shadow: none; --accent: #000; --accent-fg: #fff; }
+  body, h1, .sec__title { font-family: Arial, Tahoma, sans-serif; }
+  body { font-size: 10.5pt; line-height: 1.45; background: #fff; color: #000; }
+  .nav, .avatar, .eyebrow, .badges, .cta, .pager, .footer, .skip, .cats, .sec__sub, .center, .job__dot, i { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
   .is-hidden { display: block !important; }
-  .cats { display: none !important; }
-  .proj[hidden] { display: flex !important; }
-  .nav, .menu, .pager, .cta, .totop, .skip, .form, .social, .badges, #projects .center, .hero__loc + .badges { display: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
-  .hero { padding: 0 0 12px; background: none; }
-  .avatar { width: 90px; height: 90px; box-shadow: none; }
-  .edu__year { background: none; color: #000; border-color: #ccc; }
-  .sec { padding: 14px 0; break-inside: avoid; }
-  .job, .card { box-shadow: none; break-inside: avoid; }
-  a[href^='http']::after { content: none; }
+  main { display: flex; flex-direction: column; }
+  #about { order: 1; } #experience { order: 2; } #education { order: 3; } #skills { order: 4; } #projects { order: 5; }
+  .hero { padding: 0; text-align: center; }
+  h1 { font-size: 20pt; margin: 0; }
+  .hero__sub { font-size: 11.5pt; max-width: none; }
+  .hero__loc, .print-only { display: block; font-size: 10pt; margin: 2px 0 0; }
+  .sec, .sec--alt { padding: 12px 0 0; background: none; }
+  .sec__title { font-size: 12pt; color: #000; border-bottom: 1px solid #000; margin: 0 0 6px; padding-bottom: 2px; break-after: avoid; }
+  .lead { font-size: 10.5pt; line-height: 1.5; max-width: none; text-align: start; }
+  .timeline, .grid { display: block; padding: 0; }
+  .timeline::before { content: none; }
+  .job, .card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0 0 8px; break-inside: avoid; }
+  .job h3, .card h3 { font-size: 11pt; margin: 0; }
+  .job__org { margin: 0 0 2px; font-size: 10pt; }
+  .job ul { display: block; list-style: disc; padding-inline-start: 18px; }
+  .job li { padding: 0; font-size: 10.5pt; }
+  .job li::before { content: none; }
+  .edu__year { background: none; color: #000; border: 0; padding: 0; margin: 0; letter-spacing: 0; }
+  .edu p { margin: 0; }
+  .chips { display: block; }
+  .chips li { display: inline; padding: 0; border: 0; background: none; font-size: 10.5pt; font-weight: 400; }
+  .chips li:not(:last-child)::after { content: '، '; }
+  html[lang='en'] .chips li:not(:last-child)::after { content: ', '; }
+  .proj, .proj[hidden] { display: block !important; }
+  #projectsGrid .proj:nth-child(n+6), .langs, .proj__actions, .proj p ~ p { display: none !important; }
+  .proj p { font-size: 10pt; }
 }
