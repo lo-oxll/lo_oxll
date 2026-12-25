@@ -1,0 +1,231 @@
+/* ============ الألوان: نهاري (افتراضي) ============ */
+:root{
+  --bg:#f4f9ff;--card:#f4f9ff;--card-h:#e8f1fc;--line:#d5d9e0;
+  --text:#0a0a0a;--muted:#585e6a;--accent:#14285a;
+  --shadow:0 1px 2px rgba(10,20,50,.05),0 12px 32px -16px rgba(10,20,50,.16);
+  --navy:linear-gradient(145deg,#1c3575 0%,#0f2050 50%,#081230 100%);
+  --silver:linear-gradient(145deg,#f4f6f9,#9aa3b2 50%,#e3e7ed);
+  --head-bg:#f4f9ff;--head-text:#0a0a0a;--head-sub:#14285a;--head-muted:#585e6a;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#05070d;--card:#0c1120;--card-h:#131a2e;--line:#283047;
+    --text:#fff;--muted:#b3bac8;--accent:#c5cbd6;--shadow:none;
+    --head-bg:var(--bg);--head-text:#fff;--head-sub:#e3e7ed;--head-muted:#c5cbd6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#05070d;--card:#0c1120;--card-h:#131a2e;--line:#283047;
+    --text:#fff;--muted:#b3bac8;--accent:#c5cbd6;--shadow:none;
+    --head-bg:var(--bg);--head-text:#fff;--head-sub:#e3e7ed;--head-muted:#c5cbd6;
+    color-scheme:dark;
+}
+
+/* ============ الأساسيات ============ */
+.sprite{display:none}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+  line-height:1.5;
+  display:flex;justify-content:center;
+  padding:calc(24px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+  transition:background-color .3s,color .3s;
+}
+.wrap{width:100%;max-width:460px;position:relative}
+svg{
+  width:20px;height:20px;flex:none;
+  fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* ============ زر تبديل الوضع ============ */
+.toggle{
+  position:absolute;top:0;left:0;z-index:2;
+  width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);color:var(--text);
+  transition:border-color .2s,background-color .3s;
+}
+.toggle:hover{border-color:var(--accent)}
+.toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toggle .sun{display:none}
+:root[data-theme="dark"] .toggle .sun{display:block}
+:root[data-theme="dark"] .toggle .moon{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .toggle .sun{display:block}
+  :root:not([data-theme="light"]) .toggle .moon{display:none}
+}
+
+/* ============ الترويسة ============ */
+header{text-align:center;padding-top:40px;margin-bottom:8px}
+h1{font-size:1.85rem;line-height:1.35;font-weight:700;margin-top:20px}
+.role{color:var(--muted);font-size:.95rem;margin:6px auto 0;max-width:34ch;text-wrap:balance}
+.loc{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--muted);font-size:.85rem}
+.loc svg{width:15px;height:15px;stroke:var(--accent)}
+
+/* ============ العناوين ============ */
+h2{font-size:.95rem;font-weight:600;margin:32px 4px 12px}
+
+/* ============ القوائم المجمّعة ============ */
+.list{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+a.item{
+  --c:var(--accent);
+  display:flex;align-items:center;gap:14px;
+  padding:14px 16px;color:var(--text);text-decoration:none;
+  transition:background-color .18s;
+}
+a.item:hover{background:var(--card-h)}
+a.item:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.list a.item + a.item{border-top:1px solid var(--line)}
+.list a.item:first-child{border-radius:19px 19px 0 0}
+.list a.item:last-child{border-radius:0 0 19px 19px}
+.ic{
+  width:42px;height:42px;border-radius:12px;flex:none;
+  display:grid;place-items:center;
+  background:var(--bg);color:var(--text);
+  transition:color .18s;
+}
+a.item:hover .ic{color:var(--c)}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font-weight:600;font-size:.98rem}
+.tx span{
+  display:block;color:var(--muted);font-size:.82rem;
+  direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.arrow{width:16px;height:16px;stroke:var(--muted);transition:transform .18s}
+a.item:hover .arrow{transform:translateX(-3px)}
+
+/* ============ شبكة السوشال ============ */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid a.item{
+  flex-direction:column;justify-content:center;gap:8px;padding:16px 6px;text-align:center;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  transition:border-color .18s,background-color .18s;
+}
+.grid a.item:hover{background:var(--card-h);border-color:var(--c)}
+.grid .tx{flex:none;max-width:100%}
+.grid .tx b{font-size:.82rem;font-weight:500}
+
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 16px 24px}
+
+/* ============ شكل الكارت ============ */
+.wrap{align-self:flex-start}
+header{background:var(--head-bg);color:var(--head-text);padding:40px 20px 16px;margin:0;}
+header .role{color:var(--head-sub)}
+header .loc{color:var(--head-muted)}
+header .loc svg{stroke:var(--head-muted)}
+.toggle{top:14px;left:14px;background:transparent;border-color:#c5cbd6;color:var(--head-text)}
+.toggle:hover{border-color:var(--head-sub)}
+.toggle:focus-visible{outline-color:var(--head-sub)}
+h2{margin:26px 20px 10px;color:var(--accent)}
+.list,.grid{margin:0 14px}
+.list{box-shadow:none}
+.ic{background:var(--navy);color:#fff;border:1px solid #c5cbd666}
+a.item:hover .ic{color:#c5cbd6}
+
+/* ============ صفحة المشاريع ============ */
+header.proj-head{padding:72px 20px 24px}
+.back{
+  position:absolute;top:14px;right:14px;
+  display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;
+  border:1px solid #c5cbd6;border-radius:999px;
+  color:var(--head-text);font-size:.88rem;font-weight:600;text-decoration:none;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.back svg{width:18px;height:18px;stroke-width:2;transition:transform .2s}
+.back:hover{background:var(--navy);color:#fff;border-color:#c5cbd666}
+.back:hover svg{transform:translateX(3px)}
+.back:active{transform:scale(.97)}
+.projects{display:grid;gap:14px;padding:20px 14px 0}
+.proj{border:1px solid var(--line);border-radius:22px;padding:20px 18px;box-shadow:var(--shadow);min-width:0}
+.proj h2{margin:0;font-size:1.15rem;color:var(--text);overflow-wrap:anywhere}
+.proj p{color:var(--muted);font-size:.92rem;margin-top:12px}
+.proj p.proj-note{color:var(--accent);font-size:.82rem;font-weight:600}
+.bar{display:flex;gap:2px;height:9px;border-radius:9px;overflow:hidden;margin-top:14px}
+.langs ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin-top:10px;font-size:.82rem;color:var(--muted)}
+.langs li{display:flex;align-items:center;gap:6px}
+.langs li i{width:10px;height:10px;border-radius:50%}
+.langs b{color:var(--text)}
+.l-js{background:#14285a}.l-html{background:#2f5fd0}.l-css{background:#8fb2f0}.l-py{background:#98a1b2}.l-other{background:#0a0a0a}
+:root[data-theme="dark"] .l-js{background:#3d6be0}
+:root[data-theme="dark"] .l-html{background:#8fb2f0}
+:root[data-theme="dark"] .l-css{background:#c5cbd6}
+:root[data-theme="dark"] .l-py{background:#6b7489}
+:root[data-theme="dark"] .l-other{background:#fff}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .l-js{background:#3d6be0}
+  :root:not([data-theme="light"]) .l-html{background:#8fb2f0}
+  :root:not([data-theme="light"]) .l-css{background:#c5cbd6}
+  :root:not([data-theme="light"]) .l-py{background:#6b7489}
+  :root:not([data-theme="light"]) .l-other{background:#fff}
+}
+.proj-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.proj-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 22px;border-radius:14px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;font-size:.9rem}
+.proj-links a[href^="https://github.com/"]:hover{background:var(--card-h)}
+.proj-links a:not([href^="https://github.com/"]){background:var(--navy);border-color:#c5cbd666;color:#fff}
+.back:focus-visible,.proj-links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ============ أقسام الصفحة الرئيسية ============ */
+.tabs{
+  position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:3;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  margin:0 14px 18px;padding:6px;
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 10px 28px -18px rgba(10,20,50,.45);
+}
+.tab-pill{
+  position:absolute;top:6px;bottom:6px;right:6px;width:calc((100% - 12px) / 2);
+  border-radius:16px;background:var(--navy);border:1px solid #c5cbd666;
+  transform:translateX(calc(var(--i,0) * -100%));
+  transition:transform .35s cubic-bezier(.3,.8,.25,1);
+}
+.tab{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  min-height:76px;padding:10px 4px;border:0;border-radius:16px;background:transparent;cursor:pointer;
+  color:var(--muted);font:600 .78rem/1.35 inherit;font-family:inherit;text-align:center;
+  -webkit-tap-highlight-color:transparent;transition:color .25s;
+}
+.tab[aria-selected="true"]{color:#fff}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.panel{scroll-margin-top:110px}
+.panel[hidden]{display:none}
+.panel.in{animation:panel-in .35s ease both}
+@keyframes panel-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel.in{animation:none}}
+
+/* ============ حفظ جهة الاتصال ============ */
+.save{
+  display:flex;width:max-content;margin:14px auto 0;align-items:center;gap:8px;min-height:44px;padding:0 20px;
+  border-radius:999px;background:var(--navy);border:1px solid #c5cbd666;color:#fff;
+  font-size:.88rem;font-weight:600;text-decoration:none;
+}
+.save svg{width:18px;height:18px}
+.save:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ============ تصنيف المشاريع ============ */
+.cats{
+  position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:3;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  margin:4px 14px 0;padding:6px;
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 10px 28px -18px rgba(10,20,50,.45);
+}
+.cats button{
+  min-height:42px;border:1px solid transparent;border-radius:16px;background:transparent;cursor:pointer;
+  color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;
+  -webkit-tap-highlight-color:transparent;transition:background-color .25s,color .25s;
+}
+.cats button[aria-pressed="true"]{background:var(--navy);border-color:#c5cbd666;color:#fff}
+.cats button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.proj[hidden]{display:none}

@@ -42,7 +42,7 @@
 
   /* ---------- Tabbed sections ---------- */
   var PANELS = ['about', 'education', 'experience', 'skills', 'projects'];
-  var CONTACT_URL = 'https://lo-oxll.github.io/Ali-kamil/';
+  var CONTACT_URL = 'contact.html';
   var hero = $('#hero'), menu = $('#menu'), current = null;
 
   function pagerLabel(id) {
@@ -75,7 +75,7 @@
   }
 
   function show(id, scroll) {
-    // The contact section lives on the links page; replace() keeps the back button working.
+    // The contact section lives on contact.html; replace() keeps the back button working.
     if (id === 'contact') { location.replace(CONTACT_URL); return; }
     if (PANELS.indexOf(id) === -1) id = 'about';
     if (id === current) return;
