@@ -214,3 +214,8 @@ h1 { font-size: 1.85rem; line-height: 1.35; }
   #projectsGrid .proj:nth-child(n+6), .langs, .proj__actions, .proj p ~ p { display: none !important; }
   .proj p { font-size: 10pt; }
 }
+
+/* أيقونتا الهلال والشمس (نفس أيقونتي صفحة التواصل) */
+.tool svg { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tool .sun, [data-theme='dark'] .tool .moon { display: none; }
+[data-theme='dark'] .tool .sun { display: block; }

@@ -269,3 +269,5 @@ header.proj-head .loc svg{stroke:#fff;width:20px;height:20px}
 .tabs,.panel .list,.panel .grid{margin-inline:0}
 .tabs{top:calc(180px + env(safe-area-inset-top))}
 header.proj-head .loc,header.proj-head .save{flex:1 1 0;padding-inline:8px}
+.tool svg{width:16px;height:16px}
+.brand__mark{font-weight:700;letter-spacing:.5px}
