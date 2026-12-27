@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="contact.css?v=20">
+<link rel="stylesheet" href="contact.css?v=21">
 <script src="contact-init.js"></script>
 </head>
 <body>
@@ -46,56 +46,62 @@
   <symbol id="i-pinterest" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></symbol>
 </svg>
 
+
+<header class="site-head">
+<div class="site-in">
+<div class="site-bar">
+  <a class="brand" href="index.html#about"><span class="brand__mark">AK</span><span data-en="Ali Kamil">علي كامل</span></a>
+  <div class="tools">
+    <button class="tool" id="langToggle" type="button" aria-label="Switch language">EN</button>
+    <button class="tool" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي والنهاري"><svg class="moon"><use href="#i-moon"/></svg><svg class="sun"><use href="#i-sun"/></svg></button>
+  </div>
+</div>
 <nav class="site-menu" aria-label="الأقسام">
-  <a href="index.html#about">الرئيسية</a>
-  <a href="index.html#education">الشهادات</a>
-  <a href="index.html#experience">الخبرات</a>
-  <a href="index.html#skills">المهارات</a>
-  <a href="index.html#projects">المشاريع</a>
-  <a href="contact.html" class="is-active" aria-current="page">تواصل</a>
+  <a href="index.html#about" data-en="Home">الرئيسية</a>
+  <a href="index.html#education" data-en="Certificates">الشهادات</a>
+  <a href="index.html#experience" data-en="Experience">الخبرات</a>
+  <a href="index.html#skills" data-en="Skills">المهارات</a>
+  <a href="index.html#projects" data-en="Projects">المشاريع</a>
+  <a href="contact.html" class="is-active" aria-current="page" data-en="Contact">تواصل</a>
 </nav>
+</div>
+</header>
 
 <main class="wrap">
 
-  <button class="toggle" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="ليلي / نهاري">
-    <svg class="moon"><use href="#i-moon"/></svg>
-    <svg class="sun"><use href="#i-sun"/></svg>
-  </button>
-
   <header class="proj-head">
-    <a class="back" href="./"><svg aria-hidden="true"><use href="#i-back"/></svg><span>السيرة الذاتية</span></a>
-    <h1>علي كامل ياسين</h1>
-    <p class="role">بكالوريوس إدارة تقنيات المعلومات <bdi>ITM</bdi><br>دبلوم تقنيات الإحصاء – فرع المعلوماتية<br>محاسب سيطرة مخزنية</p>
-    <span class="loc"><svg><use href="#i-pin"/></svg>بغداد، العراق</span>
-    <a class="save" href="contact.vcf"><svg aria-hidden="true"><use href="#i-save"/></svg>حفظ جهة الاتصال</a>
+    <h1 data-en="Ali Kamil Yaseen">علي كامل ياسين</h1>
+    <p class="role"><span data-en="B.Sc. IT Management (ITM)">بكالوريوس إدارة تقنيات المعلومات <bdi>ITM</bdi></span><br><span data-en="Diploma in Statistics Techniques – Informatics">دبلوم تقنيات الإحصاء – فرع المعلوماتية</span><br><span data-en="Inventory Control Accountant">محاسب سيطرة مخزنية</span></p>
+    <span class="loc"><svg><use href="#i-pin"/></svg><span data-en="Baghdad, Iraq">بغداد، العراق</span></span>
+    <a class="save" href="contact.vcf"><svg aria-hidden="true"><use href="#i-save"/></svg><span data-en="Save contact">حفظ جهة الاتصال</span></a>
   </header>
 
   <nav class="tabs" id="tabs" aria-label="أقسام الصفحة">
     <span class="tab-pill" aria-hidden="true"></span>
-    <button type="button" class="tab" id="tab-direct" data-tab="direct"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>تواصل مباشر</span></button>
-    <button type="button" class="tab" id="tab-social" data-tab="social"><svg aria-hidden="true"><use href="#i-share"/></svg><span>مواقع التواصل الاجتماعي</span></button>
+    <button type="button" class="tab" id="tab-direct" data-tab="direct"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-en="Direct contact">تواصل مباشر</span></button>
+    <button type="button" class="tab" id="tab-social" data-tab="social"><svg aria-hidden="true"><use href="#i-share"/></svg><span data-en="Social media">مواقع التواصل الاجتماعي</span></button>
   </nav>
 
   <section class="panel" id="panel-direct" aria-labelledby="tab-direct">
   <div class="list">
     <a class="item" href="tel:+9647733456798">
       <div class="ic"><svg><use href="#i-phone"/></svg></div>
-      <div class="tx"><b>اتصال هاتفي</b><span>+964 773 345 6798</span></div>
+      <div class="tx"><b data-en="Phone call">اتصال هاتفي</b><span>+964 773 345 6798</span></div>
       <svg class="arrow"><use href="#i-chev"/></svg>
     </a>
     <a class="item" href="mailto:alikamilyaseen@gmail.com">
       <div class="ic"><svg><use href="#i-mail"/></svg></div>
-      <div class="tx"><b>البريد الإلكتروني</b><span>alikamilyaseen@gmail.com</span></div>
+      <div class="tx"><b data-en="Email">البريد الإلكتروني</b><span>alikamilyaseen@gmail.com</span></div>
       <svg class="arrow"><use href="#i-chev"/></svg>
     </a>
     <a class="item" href="https://wa.me/9647733456798" target="_blank" rel="noopener">
       <div class="ic"><svg><use href="#i-whatsapp"/></svg></div>
-      <div class="tx"><b>واتساب</b><span>+964 773 345 6798</span></div>
+      <div class="tx"><b data-en="WhatsApp">واتساب</b><span>+964 773 345 6798</span></div>
       <svg class="arrow"><use href="#i-chev"/></svg>
     </a>
     <a class="item" href="https://t.me/lo_oxll" target="_blank" rel="noopener">
       <div class="ic"><svg><use href="#i-telegram"/></svg></div>
-      <div class="tx"><b>تيليجرام</b><span>@lo_oxll</span></div>
+      <div class="tx"><b data-en="Telegram">تيليجرام</b><span>@lo_oxll</span></div>
       <svg class="arrow"><use href="#i-chev"/></svg>
     </a>
   </div>
@@ -117,9 +123,10 @@
   </div>
   </section>
 
-  <footer>© علي كامل ياسين</footer>
+  <footer data-en="© Ali Kamil Yaseen">© علي كامل ياسين</footer>
 </main>
 
 <script src="contact.js"></script>
+<script src="contact-lang.js"></script>
 </body>
 </html>
